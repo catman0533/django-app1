@@ -1,0 +1,13 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}Создание продукта{% endblock %}
+
+{% block content %}
+    <h1>Добавить новый товар</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- Это "магия" Django: он сам нарисует все поля из модели -->
+        <button type="submit">Создать продукт</button>
+    </form>
+    <p><a href="{% url 'shopapp:products_list' %}">Отмена</a></p>
+{% endblock %}

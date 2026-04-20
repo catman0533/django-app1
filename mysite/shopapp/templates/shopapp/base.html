@@ -1,8 +1,23 @@
 <!DOCTYPE html>
-<html>
-<head><title>{% block title %}My Site{% endblock %}</title></head>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой Магазин{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        nav { margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .item { margin-bottom: 15px; padding: 10px; border: 1px solid #eee; }
+    </style>
+</head>
 <body>
-    <header><h1>Shop App Header</h1></header>
-    {% block content %}{% endblock %}
+    <nav>
+        <a href="{% url 'shopapp:index' %}">Главная</a> |
+        <a href="{% url 'shopapp:products_list' %}">Товары</a> |
+        <a href="{% url 'shopapp:orders_list' %}">Заказы</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>
+

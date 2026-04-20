@@ -1,0 +1,24 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}Список заказов{% endblock %}
+
+{% block content %}
+    <h1>Все заказы</h1>
+    {% for order in orders %}
+        <div class="item">
+            <h3>Заказ №{{ order.pk }}</h3>
+            <p><strong>Покупатель:</strong> {{ order.user.username }}</p>
+            <p><strong>Адрес:</strong> {{ order.delivery_address }}</p>
+            <p><strong>Товары в заказе:</strong>
+                {% for product in order.products.all %}
+                    {{ product.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Нет товаров
+                {% endfor %}
+            </p>
+            <small>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+    {% empty %}
+        <p>Заказов еще не было.</p>
+    {% endfor %}
+{% endblock %}

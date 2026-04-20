@@ -1,0 +1,17 @@
+\{% extends 'shopapp/base.html' %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+    <h1>Наши товары</h1>
+    {% for product in products %}
+        <div class="item">
+            <h3>{{ product.name|upper }}</h3>
+            <p>{{ product.description|default:"Описание отсутствует" }}</p>
+            <p>Цена: <strong>{{ product.price }} руб.</strong></p>
+            <p>В наличии: {{ product.stock }} шт.</p>
+        </div>
+    {% empty %}
+        <p>Товаров пока нет.</p>
+    {% endfor %}
+{% endblock %}

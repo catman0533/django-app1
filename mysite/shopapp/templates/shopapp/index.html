@@ -1,19 +1,12 @@
 {% extends 'shopapp/base.html' %}
 
-{% block content %}
-    <h2>Список товаров</h2>
+{% block title %}Главная - ShopApp{% endblock %}
 
-    {% if products %}
-        <ul>
-        {% for item in products %}
-            <li>
-                {{ item.name|upper }} —
-                Цена: {{ item.price|default:"Не указана" }}
-                (Символов в названии: {{ item.name|length }})
-            </li>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>Товаров пока нет.</p>
-    {% endif %}
+{% block content %}
+    <h1>Добро пожаловать в наш магазин!</h1>
+    <ul>
+        <li><a href="{% url 'shopapp:products_list' %}">Посмотреть список продуктов</a></li>
+        <li><a href="{% url 'shopapp:orders_list' %}">Посмотреть список заказов</a></li>
+    </ul>
 {% endblock %}
+

@@ -1,0 +1,13 @@
+ {% extends 'shopapp/base.html' %}
+
+{% block title %}Создание заказа{% endblock %}
+
+{% block content %}
+    <h1>Оформить новый заказ</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Создать заказ</button>
+    </form>
+    <p><a href="{% url 'shopapp:orders_list' %}">Отмена</a></p>
+{% endblock %}
