@@ -1,0 +1,7 @@
+<h1>Архивация продукта</h1>
+<p>Вы уверены, что хотите отправить в архив "{{ object.name }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, архивировать</button>
+</form>
+<a href="{% url 'store:product_detail' pk=object.pk %}">Отмена</a>

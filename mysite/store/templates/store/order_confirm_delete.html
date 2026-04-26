@@ -1,0 +1,7 @@
+<h1>Удаление заказа</h1>
+<p>Вы уверены, что хотите ПОЛНОСТЬЮ удалить заказ #{{ object.pk }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="color: red;">Да, удалить навсегда</button>
+</form>
+<a href="{% url 'store:order_detail' pk=object.pk %}">Отмена</a>

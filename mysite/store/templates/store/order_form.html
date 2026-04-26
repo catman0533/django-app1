@@ -1,0 +1,7 @@
+<h1>{% if object %}Обновление{% else %}Создание{% endif %} заказа</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить заказ</button>
+</form>
+<a href="{% url 'store:order_list' %}">Отмена</a>

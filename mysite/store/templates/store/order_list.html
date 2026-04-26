@@ -1,0 +1,26 @@
+<h1>Список заказов</h1>
+<a href="{% url 'store:order_create' %}">+ Создать новый заказ</a>
+<table border="1" style="margin-top: 20px;">
+    <thead>
+        <tr>
+            <th>Заказ №</th>
+            <th>Пользователь</th>
+            <th>Продукты</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in object_list %}
+        <tr>
+            <td><a href="{% url 'store:order_detail' pk=order.pk %}">{{ order.pk }}</a></td>
+            <td>{{ order.user.username }}</td>
+            <td>
+                {% for product in order.products.all %}
+                    {{ product.name }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<a href="{% url 'store:product_list' %}">Перейти к продуктам</a>

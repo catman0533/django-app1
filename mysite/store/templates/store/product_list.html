@@ -1,0 +1,13 @@
+<h1>Список продуктов</h1>
+<a href="{% url 'store:product_create' %}">+ Создать новый продукт</a>
+<ul>
+    {% for product in object_list %}
+        <li>
+            <a href="{% url 'store:product_detail' pk=product.pk %}">{{ product.name }}</a>
+            — {{ product.price }} руб.
+        </li>
+    {% empty %}
+        <li>Продуктов пока нет.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'store:order_list' %}">Перейти к заказам</a>

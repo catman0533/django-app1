@@ -1,0 +1,8 @@
+<h1>{{ object.name }}</h1>
+<p>Цена: {{ object.price }}</p>
+<p>Описание: {{ object.description }}</p>
+
+<hr>
+<a href="{% url 'store:product_list' %}">Назад к списку</a> |
+<a href="{% url 'store:product_update' pk=object.pk %}">Редактировать</a> |
+<a href="{% url 'store:product_archive' pk=object.pk %}">Архивировать</a>

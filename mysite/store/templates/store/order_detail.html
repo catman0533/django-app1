@@ -1,0 +1,14 @@
+<h1>Заказ #{{ object.pk }}</h1>
+<p><strong>Покупатель:</strong> {{ object.user.username }}</p>
+<p><strong>Адрес доставки:</strong> {{ object.delivery_address }}</p>
+<p><strong>Состав заказа:</strong></p>
+<ul>
+    {% for product in object.products.all %}
+        <li>{{ product.name }} — {{ product.price }} руб.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<a href="{% url 'store:order_list' %}">Назад к списку</a> |
+<a href="{% url 'store:order_update' pk=object.pk %}">Обновить заказ</a> |
+<a href="{% url 'store:order_delete' pk=object.pk %}">Удалить заказ</a>
