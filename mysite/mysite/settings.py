@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'shopapp',
     'requestdataapp.apps.RequestdataappConfig',
     'store.apps.StoreConfig',
+    'myauth.apps.MyauthConfig',
 ]
 
 MIDDLEWARE = [
@@ -120,3 +121,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Куда переходить после успешного входа
+LOGIN_REDIRECT_URL = "/store/products/"
+
