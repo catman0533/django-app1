@@ -1,13 +1,32 @@
-<h1>Список продуктов</h1>
-<a href="{% url 'store:product_create' %}">+ Создать новый продукт</a>
+
+<h1>Продукты</h1>
+
+{% if perms.store.add_product %}
+    <a href="{% url 'store:product_create' %}">+++ Создать продукт</a>
+{% endif %}
+
 <ul>
     {% for product in object_list %}
-        <li>
-            <a href="{% url 'store:product_detail' pk=product.pk %}">{{ product.name }}</a>
-            — {{ product.price }} руб.
+        <li>{{ product.name }} (Автор: {{ product.created_by.username }})
+            {% if user.is_superuser or perms.store.change_product and product.created_by == user %}
+                <a href="{% url 'store:product_update' product.pk %}">Редактировать</a>
+            {% endif %}
         </li>
-    {% empty %}
-        <li>Продуктов пока нет.</li>
     {% endfor %}
 </ul>
-<a href="{% url 'store:order_list' %}">Перейти к заказам</a>
+
+
+
+<!--<h1>Список продуктов</h1>-->
+<!--<a href="{% url 'store:product_create' %}">+ Создать новый продукт</a>-->
+<!--<ul>-->
+<!--    {% for product in object_list %}-->
+<!--        <li>-->
+<!--            <a href="{% url 'store:product_detail' pk=product.pk %}">{{ product.name }}</a>-->
+<!--            — {{ product.price }} руб.-->
+<!--        </li>-->
+<!--    {% empty %}-->
+<!--        <li>Продуктов пока нет.</li>-->
+<!--    {% endfor %}-->
+<!--</ul>-->
+<!--<a href="{% url 'store:order_list' %}">Перейти к заказам</a>-->

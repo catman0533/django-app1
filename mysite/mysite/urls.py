@@ -22,6 +22,7 @@ urlpatterns = [
     path('shop/', include('shopapp.urls')),
     path("request/", include("requestdataapp.urls")),
     path('store/', include('store.urls')),
-    path('auth/', include('myauth.urls')),
+    path('accounts/', include('myauth.urls')),
+    # поменяли с  auth  на  accounts
 ]
 

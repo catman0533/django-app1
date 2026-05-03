@@ -3,6 +3,12 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.views import LoginView, LogoutView
+from .models import Profile
+
 # Наследник LogoutView для изменения перенаправления
 class MyLogoutView(LogoutView):
     next_page = reverse_lazy("myauth:login")
@@ -28,4 +34,13 @@ def get_session_view(request: HttpRequest):
     username = request.session.get("username", "Anonymous")
     return HttpResponse(f"Имя из сессии: {username}")
 
+class RegisterView(CreateView):
+    form_class = UserCreationForm
+    template_name = "myauth/register.html"
+    success_url = reverse_lazy("myauth:login")
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        Profile.objects.create(user=self.object) # Создаем профиль при регистрации
+        return response
 

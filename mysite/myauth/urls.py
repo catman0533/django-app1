@@ -5,6 +5,8 @@ from .views import (
     set_session_view, get_session_view
 )
 from django.contrib.auth.views import LoginView
+from django.urls import path
+from .views import RegisterView, MyLogoutView, LoginView
 
 app_name = "myauth"
 
@@ -22,4 +24,8 @@ urlpatterns = [
 
     path("session/set/", set_session_view, name="session_set"),
     path("session/get/", get_session_view, name="session_get"),
+    path("login/", LoginView.as_view(template_name="myauth/login.html", redirect_authenticated_user=True),
+         name="login"),
+    path("logout/", MyLogoutView.as_view(), name="logout"),
+    path("register/", RegisterView.as_view(), name="register"),
 ]
