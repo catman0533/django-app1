@@ -7,6 +7,8 @@ from .views import (
     create_product,  # Вот эта функция
     create_order     # И эта
 )
+from django.urls import path    #  модуль 11
+from .views import OrderDetailView, OrdersExportView
 
 app_name = "shopapp"
 
@@ -17,4 +19,8 @@ urlpatterns = [
     # Теперь эти строки не будут красными:
     path("products/create/", create_product, name="create_product"),
     path("orders/create/", create_order, name="create_order"),
+    #  модуль 11
+    path("orders/<int:pk>/", OrderDetailView.as_view(), name="order_details"),
+    path("orders/export/", OrdersExportView.as_view(), name="orders-export"),
+
 ]

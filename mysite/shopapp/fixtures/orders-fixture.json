@@ -1,0 +1,146 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$UQlsZ24cakFk1a0Syqw4tU$jNA0m3/TiQzzTMMy1LIQhRZUuMLdJ16DeEByQL5Uk/g=",
+    "last_login": "2026-04-27T15:26:50.577Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-01T14:37:07.707Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$CPEE7g3WTOfV3E5nXzyiHt$7ZuuRHZd6I29OBLKepV40pV2K/B+bJwzZrEvhGUjyTY=",
+    "last_login": "2026-05-03T10:01:16.953Z",
+    "is_superuser": false,
+    "username": "test_user",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-03T09:36:04Z",
+    "groups": [],
+    "user_permissions": [
+      29,
+      33
+    ]
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 1,
+  "fields": {
+    "name": "бритва",
+    "description": "",
+    "price": "1000.00",
+    "stock": 5,
+    "created_at": "2026-04-20T15:30:02.847Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 2,
+  "fields": {
+    "name": "утюг",
+    "description": "",
+    "price": "2000.00",
+    "stock": 5,
+    "created_at": "2026-04-20T15:43:37.854Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 3,
+  "fields": {
+    "name": "пылесос",
+    "description": "",
+    "price": "5000.00",
+    "stock": 0,
+    "created_at": "2026-04-20T15:44:56.038Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 4,
+  "fields": {
+    "name": "пылесос",
+    "description": "",
+    "price": "5000.00",
+    "stock": 0,
+    "created_at": "2026-04-20T15:46:55.864Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 5,
+  "fields": {
+    "name": "часы",
+    "description": "",
+    "price": "15000.00",
+    "stock": 5,
+    "created_at": "2026-04-23T17:18:32.331Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 6,
+  "fields": {
+    "name": "часы",
+    "description": "",
+    "price": "15000.00",
+    "stock": 5,
+    "created_at": "2026-04-23T17:21:32.547Z",
+    "is_archived": false,
+    "discount": 0
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 1,
+  "fields": {
+    "delivery_address": "г Москва  ул Пушкина 10",
+    "promocode": "",
+    "created_at": "2026-04-20T15:47:31.909Z",
+    "user": 1,
+    "products": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 2,
+  "fields": {
+    "delivery_address": "Москваа ул Ленина д 1",
+    "promocode": "",
+    "created_at": "2026-04-23T17:24:31.875Z",
+    "user": 1,
+    "products": [
+      4
+    ]
+  }
+}
+]

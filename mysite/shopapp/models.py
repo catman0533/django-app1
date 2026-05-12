@@ -25,6 +25,10 @@ class Order(models.Model):
     def __str__(self):
         return f"Order #{self.pk} by {self.user.username}"
 
+# модуль 11
+# запишу команду по созданию фиксутры сюда
+# python manage.py dumpdata auth.user shopapp.product
+# shopapp.order --indent 2 > shopapp/fixtures/orders-fixture.json
 
 
 
