@@ -25,4 +25,12 @@ urlpatterns = [
     path('accounts/', include('myauth.urls')),
     # поменяли с  auth  на  accounts
 ]
+# модуль 12
+from django.conf import settings
+from django.conf.urls.static import static
+
+# Добавь это в самый низ после urlpatterns
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
 

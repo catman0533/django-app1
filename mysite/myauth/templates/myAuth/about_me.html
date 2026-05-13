@@ -1,0 +1,11 @@
+<!-- Если есть аватарка, показываем её. Если нет — пишем текст -->
+{% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" width="200">
+{% else %}
+    <p>Аватарки в профиле пользователя нет</p>
+{% endif %}
+
+<!-- Кнопка "изменить" видна только админу или владельцу -->
+{% if user.is_staff or user == profile.user %}
+    <a href="{% url 'myauth:profile-update' profile.pk %}">Сменить фото</a>
+{% endif %}

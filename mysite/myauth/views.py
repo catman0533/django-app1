@@ -44,3 +44,42 @@ class RegisterView(CreateView):
         Profile.objects.create(user=self.object) # Создаем профиль при регистрации
         return response
 
+
+# модуль 12
+
+from django.views.generic import DetailView, UpdateView, ListView
+from django.contrib.auth.mixins import UserPassesTestMixin
+from .models import Profile
+from django.contrib.auth.models import User
+
+# Просмотр профиля
+class ProfileDetailView(DetailView):
+    model = Profile
+    template_name = "myAuth/about_me.html"
+    context_object_name = "profile"
+
+# Редактирование аватарки (с проверкой прав)
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import UserPassesTestMixin
+from django.views.generic import UpdateView
+from .models import Profile  # или ваш путь к модели
+
+# Редактирование аватарки (с проверкой прав)
+class ProfileUpdateView(UserPassesTestMixin, UpdateView):
+    model = Profile
+    fields = ["avatar"]
+    template_name = "myAuth/profile_form.html"
+
+    # Куда отправить пользователя после успешного сохранения аватарки
+    def get_success_url(self):
+        return reverse_lazy('myauth:about_me', kwargs={'pk': self.object.pk})
+
+    # Это и есть проверка: админ ты или хозяин?
+    def test_func(self):
+        profile = self.get_object()
+        return self.request.user.is_staff or self.request.user == profile.user
+
+
+
+
+

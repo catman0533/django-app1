@@ -125,3 +125,9 @@ STATIC_URL = 'static/'
 # Куда переходить после успешного входа
 LOGIN_REDIRECT_URL = "/store/products/"
 
+# модуль 12
+# Где физически на диске лежат картинки
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# По какому адресу они доступны в браузере
+MEDIA_URL = '/media/'

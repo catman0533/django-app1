@@ -8,6 +8,10 @@ from django.contrib.auth.views import LoginView
 from django.urls import path
 from .views import RegisterView, MyLogoutView, LoginView
 
+# модуль 12
+from django.contrib.auth.views import LoginView
+from .views import ProfileDetailView, ProfileUpdateView
+
 app_name = "myauth"
 
 urlpatterns = [
@@ -28,4 +32,9 @@ urlpatterns = [
          name="login"),
     path("logout/", MyLogoutView.as_view(), name="logout"),
     path("register/", RegisterView.as_view(), name="register"),
+
+    # модуль 12
+    # Для страницы "Обо мне" (pk — это ID профиля)
+    path("profile/<int:pk>/", ProfileDetailView.as_view(), name="about-me"),
+    path("profile/<int:pk>/update/", ProfileUpdateView.as_view(), name="profile-update"),
 ]
