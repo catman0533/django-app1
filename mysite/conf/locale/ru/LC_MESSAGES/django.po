@@ -1,0 +1,100 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-15 07:37+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: myauth/models.py:21
+msgid "profile"
+msgstr "профиль"
+
+#: myauth/models.py:22
+msgid "profiles"
+msgstr "профили"
+
+#: myauth/templates/myAuth/about_me.html:2
+msgid "User Profile"
+msgstr "Профиль пользователя"
+
+#: myauth/templates/myAuth/about_me.html:7
+msgid "No avatar in user profile"
+msgstr "Аватарки в профиле пользователя нет"
+
+#: myauth/templates/myAuth/about_me.html:11
+msgid "Change avatar"
+msgstr "Изменить аватарку"
+
+#: mysite/settings.py:144
+msgid "Russian"
+msgstr "Русский"
+
+#: mysite/settings.py:145
+msgid "English"
+msgstr "Английский"
+
+#: shopapp/models.py:18
+msgid "product"
+msgstr "товар"
+
+#: shopapp/models.py:19
+msgid "products"
+msgstr "товары"
+
+#: shopapp/models.py:34
+msgid "order"
+msgstr "заказ"
+
+#: shopapp/models.py:35
+msgid "orders"
+msgstr "заказы"
+
+#: shopapp/templates/shopapp/products-details.html:3
+msgid "Product Details"
+msgstr "Детали товара"
+
+#: shopapp/templates/shopapp/products-details.html:6
+msgid ""
+"\n"
+"        Here you can find all info about our products.\n"
+"    "
+msgstr ""
+"\n"
+"        Здесь вы можете найти всю информацию о наших товарах.\n"
+"    "
+
+#: shopapp/templates/shopapp/products-details.html:13
+#, python-format
+msgid ""
+"\n"
+"        There is only %(count)s image.\n"
+"    "
+msgid_plural ""
+"\n"
+"        There are %(count)s images.\n"
+"    "
+msgstr[0] ""
+"\n"
+"        Доступно только %(count)s изображение.\n"
+"    "
+msgstr[1] ""
+"\n"
+"        Доступно %(count)s изображения.\n"
+"    "
+msgstr[2] ""
+"\n"
+"        Доступно %(count)s изображений.\n"
+"    "

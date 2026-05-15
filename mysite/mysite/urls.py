@@ -33,4 +33,24 @@ from django.conf.urls.static import static
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
+# модуль 13
+from django.conf import settings
+from django.conf.urls.static import static
+from django.conf.urls.i18n import i18n_patterns
+from django.contrib import admin
+from django.urls import path, include
+
+# Базовые пути
+urlpatterns = [
+    path('i18n/', include('django.conf.urls.i18n')), # Переключатель языков
+]
+# Пути с поддержкой перевода
+urlpatterns += i18n_patterns(
+    path('admin/', admin.site.urls),
+    path('shop/', include('shopapp.urls')),
+    path('auth/', include('myauth.urls')),
+)
+# Раздача картинок в режиме разработки
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

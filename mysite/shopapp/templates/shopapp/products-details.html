@@ -1,0 +1,18 @@
+{% load i18n %} <!-- Загружаем теги перевода -->
+
+<h1>{% translate "Product Details" %}</h1>
+
+<div>
+    {% blocktranslate %}
+        Here you can find all info about our products.
+    {% endblocktranslate %}
+</div>
+
+<p>
+    <!-- Плюрализация: сколько картинок у товара -->
+    {% blocktranslate count count=product.images.count %}
+        There is only {{ count }} image.
+    {% plural %}
+        There are {{ count }} images.
+    {% endblocktranslate %}
+</p>

@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-15 07:20+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+
+#: myauth/models.py:21
+msgid "profile"
+msgstr ""
+
+#: myauth/models.py:22
+msgid "profiles"
+msgstr ""
+
+#: myauth/templates/myAuth/about_me.html:2
+msgid "User Profile"
+msgstr ""
+
+#: myauth/templates/myAuth/about_me.html:7
+msgid "No avatar in user profile"
+msgstr ""
+
+#: myauth/templates/myAuth/about_me.html:11
+msgid "Change avatar"
+msgstr ""
+
+#: mysite/settings.py:144
+msgid "Russian"
+msgstr ""
+
+#: mysite/settings.py:145
+msgid "English"
+msgstr ""
+
+#: shopapp/models.py:18
+msgid "product"
+msgstr ""
+
+#: shopapp/models.py:19
+msgid "products"
+msgstr ""
+
+#: shopapp/models.py:34
+msgid "order"
+msgstr ""
+
+#: shopapp/models.py:35
+msgid "orders"
+msgstr ""
+
+#: shopapp/templates/shopapp/products-details.html:3
+msgid "Product Details"
+msgstr ""
+
+#: shopapp/templates/shopapp/products-details.html:6
+msgid ""
+"\n"
+"        Here you can find all info about our products.\n"
+"    "
+msgstr ""
+
+#: shopapp/templates/shopapp/products-details.html:13
+#, python-format
+msgid ""
+"\n"
+"        There is only %(count)s image.\n"
+"    "
+msgid_plural ""
+"\n"
+"        There are %(count)s images.\n"
+"    "
+msgstr[0] ""
+msgstr[1] ""
