@@ -68,3 +68,31 @@ class OrdersExportView(UserPassesTestMixin, View):
             for order in orders
         ]
         return JsonResponse({"orders": orders_data})
+
+# модуль 14
+from rest_framework.viewsets import ModelViewSet
+from rest_framework.filters import SearchFilter, OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
+
+from .models import Product, Order
+from .serializers import ProductSerializer, OrderSerializer
+
+
+class ProductViewSet(ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+    # Добавляем фильтры: Поиск и Сортировка по заданию
+    filter_backends = [SearchFilter, OrderingFilter]
+    search_fields = ['name', 'description']  # Поля для текстового поиска (?search=...)
+    ordering_fields = ['name', 'price']  # Поля, по которым можно сортировать (?ordering=...)
+
+
+class OrderViewSet(ModelViewSet):
+    queryset = Order.objects.all()
+    serializer_class = OrderSerializer
+
+    # Добавляем фильтры: Точная фильтрация DjangoFilter и Сортировка
+    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    filterset_fields = ['user', 'delivery_address']  # Поля для точного совпадения (?user=1)
+    ordering_fields = ['created_at', 'id']  # Поля для сортировки

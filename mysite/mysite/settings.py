@@ -45,6 +45,9 @@ INSTALLED_APPS = [
     'requestdataapp.apps.RequestdataappConfig',
     'store.apps.StoreConfig',
     'myauth.apps.MyauthConfig',
+    # блок 14
+    'rest_framework',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
@@ -149,3 +152,14 @@ LANGUAGES = [
 LOCALE_PATHS = [
     BASE_DIR / 'conf' / 'locale',
 ]
+# модуль 14
+REST_FRAMEWORK = {
+    # Включаем автоматическую пагинацию (разбиение списка на страницы)
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,  # По сколько элементов выводить на одной странице
+
+    # Подключаем стандартный бэкенд фильтрации django-filters
+    'DEFAULT_FILTER_BACKENDS': [
+        'django_filters.rest_framework.DjangoFilterBackend',
+    ],
+}
