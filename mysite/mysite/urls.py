@@ -16,9 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+# модуль 15
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
     path('shop/', include('shopapp.urls')),
     path("request/", include("requestdataapp.urls")),
     path('store/', include('store.urls')),
@@ -49,6 +52,10 @@ urlpatterns += i18n_patterns(
     path('admin/', admin.site.urls),
     path('shop/', include('shopapp.urls')),
     path('auth/', include('myauth.urls')),
+
+# ПЕРЕНЕСИТЕ СЮДА эти две строки:
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 )
 # Раздача картинок в режиме разработки
 if settings.DEBUG:

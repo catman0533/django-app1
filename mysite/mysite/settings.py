@@ -48,6 +48,8 @@ INSTALLED_APPS = [
     # блок 14
     'rest_framework',
     'django_filters',
+    # модуль 15
+    'drf_spectacular',  # Добавлен drf-spectacular
 ]
 
 MIDDLEWARE = [
@@ -162,4 +164,16 @@ REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': [
         'django_filters.rest_framework.DjangoFilterBackend',
     ],
+
+    # Добавляем схему drf-spectacular для генерации Swagger-документации
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
+
+# модуль 15
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'My Site API',
+    'DESCRIPTION': 'Документация для проекта My Site',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+} # <-- ОБЯЗАТЕЛЬНО ДОБАВЬТЕ ЭТУ ФИГУРНУЮ СКОБКУ
+
