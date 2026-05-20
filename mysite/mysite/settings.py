@@ -50,6 +50,8 @@ INSTALLED_APPS = [
     'django_filters',
     # модуль 15
     'drf_spectacular',  # Добавлен drf-spectacular
+    # модуль 16
+    'blogapp',  # Регистрация нового приложения
 ]
 
 MIDDLEWARE = [

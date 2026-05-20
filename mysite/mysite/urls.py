@@ -52,6 +52,7 @@ urlpatterns += i18n_patterns(
     path('admin/', admin.site.urls),
     path('shop/', include('shopapp.urls')),
     path('auth/', include('myauth.urls')),
+    path('blog/', include('blogapp.urls')), # Добавляем маршруты блога сюда
 
 # ПЕРЕНЕСИТЕ СЮДА эти две строки:
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

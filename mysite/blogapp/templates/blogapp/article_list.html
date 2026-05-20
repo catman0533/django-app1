@@ -1,0 +1,29 @@
+<!-- blogapp/templates/blogapp/article_list.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список статей</title>
+</head>
+<body>
+    <h1>Список статей блога</h1>
+
+    {% for article in articles %}
+        <div style="border-bottom: 1px solid #ccc; margin-bottom: 20px; padding-bottom: 10px;">
+            <h2>{{ article.title }}</h2>
+            <p><strong>Дата публикации:</strong> {{ article.pub_date|date:"Y-m-d H:i" }}</p>
+            <p><strong>Автор:</strong> {{ article.author.name }}</p>
+            <p><strong>Категория:</strong> {{ article.category.name }}</p>
+            <p><strong>Теги:</strong>
+                {% for tag in article.tags.all %}
+                    <span>#{{ tag.name }}</span>{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Тегов нет
+                {% endfor %}
+            </p>
+        </div>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+</body>
+</html>
