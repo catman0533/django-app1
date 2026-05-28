@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps', # модуль 18
     'shopapp',
     'requestdataapp.apps.RequestdataappConfig',
     'store.apps.StoreConfig',
@@ -52,9 +53,17 @@ INSTALLED_APPS = [
     'drf_spectacular',  # Добавлен drf-spectacular
     # модуль 16
     'blogapp',  # Регистрация нового приложения
+    # модуль 17
+    # debug toolbar
+    'debug_toolbar',
+    # модуль 18
+    #'django.contrib.sitemaps',  # Добавлено для Sitemap
 ]
 
 MIDDLEWARE = [
+    # модуль 17
+    # Debug Toolbar middleware
+    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware', # Включает определение языка пол
@@ -178,4 +187,38 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 } # <-- ОБЯЗАТЕЛЬНО ДОБАВЬТЕ ЭТУ ФИГУРНУЮ СКОБКУ
+
+# модуль 17
+INTERNAL_IPS = [
+    '127.0.0.1',
+    'localhost',
+]
+
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+
+
+    'formatters': {
+        'verbose': {
+            'format': '[{levelname}] {asctime} {module} {message}',
+            'style': '{',
+        },
+    },
+
+
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+
+
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+}
 

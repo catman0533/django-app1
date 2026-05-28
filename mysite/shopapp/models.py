@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.urls import reverse
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
@@ -13,6 +14,11 @@ class Product(models.Model):
     # Добавляем поле скидки (по умолчанию 0)
     discount = models.PositiveSmallIntegerField(default=0)
 
+    # модуль 18
+
+    def get_absolute_url(self):
+        # Укажите имя вашего URL-маршрута для детальной страницы товара
+        return reverse("shopapp:product_details", kwargs={"pk": self.pk})
     # Модуль 13
     class Meta:
         verbose_name = _("product")

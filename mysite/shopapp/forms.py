@@ -11,3 +11,6 @@ class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
         fields = "delivery_address", "promocode", "user", "products"
+# моуль 18
+class CSVImportForm(forms.Form):
+    csv_file = forms.FileField(label="Выберите файл в формате CSV")

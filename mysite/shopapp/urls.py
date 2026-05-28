@@ -5,9 +5,13 @@ from .views import (
     products_list,
     orders_list,
     create_product,  # Вот эта функция
-    create_order     # И эта
+    create_order ,    # И
+    ProductDetailView,     # Импортируем новый класс деталей товара
+    #LatestProductsFeed,     # Импортируем фид
 )
+
 from django.urls import path    #  модуль 11
+from .feeds import LatestProductsFeed
 from .views import OrderDetailView, OrdersExportView
 # модуль 14
 from django.urls import path, include
@@ -25,6 +29,13 @@ app_name = "shopapp"
 urlpatterns = [
     path("", shop_index, name="index"),
     path("products/", products_list, name="products_list"),
+    # ... ваши существующие маршруты (например, список товаров) ...
+
+    # 1. МАРШРУТ ДЛЯ ДЕТАЛЕЙ ТОВАРА (Необходим для get_absolute_url)
+    path('products/<int:pk>/', ProductDetailView.as_view(), name='product_details'),
+
+    # 2. МАРШРУТ ДЛЯ RSS-ЛЕНТЫ
+    path('products/latest/feed/', LatestProductsFeed(), name='products_feed'),
     path("orders/", orders_list, name="orders_list"),
     # Теперь эти строки не будут красными:
     path("products/create/", create_product, name="create_product"),

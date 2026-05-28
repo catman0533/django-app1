@@ -1,64 +1,57 @@
-"""
-URL configuration for mysite project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path, include
-# модуль 15
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-
-    path('shop/', include('shopapp.urls')),
-    path("request/", include("requestdataapp.urls")),
-    path('store/', include('store.urls')),
-    path('accounts/', include('myauth.urls')),
-    # поменяли с  auth  на  accounts
-]
-# модуль 12
-from django.conf import settings
-from django.conf.urls.static import static
-
-# Добавь это в самый низ после urlpatterns
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-# модуль 13
 from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
-from django.contrib import admin
-from django.urls import path, include
 
-# Базовые пути
+# Импорты для документации API, карты сайта и фида товаров
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from django.contrib.sitemaps.views import sitemap
+from shopapp.sitemaps import ShopSitemap
+from shopapp.views import LatestProductsFeed  # Импортируем фид из views, куда мы его добавили
+
+# Настройка карты сайта (Sitemap)
+sitemaps = {
+    "products": ShopSitemap,
+}
+
+# 1. БАЗОВЫЕ МАРШРУТЫ (Без префиксов языков, строго в корне сайта)
 urlpatterns = [
-    path('i18n/', include('django.conf.urls.i18n')), # Переключатель языков
+    # Переключатель языков (модуль 13)
+    path('i18n/', include('django.conf.urls.i18n')),
+
+    # Карта сайта строго в корне проекта (модуль 18)
+    path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
+
+    # Ваши остальные системные приложения
+    path("request/", include("requestdataapp.urls")),
+    path('store/', include('store.urls')),
+    path('accounts/', include('myauth.urls')),
 ]
-# Пути с поддержкой перевода
+
+# 2. МАРШРУТЫ С ПОДДЕРЖКОЙ ПЕРЕВОДА (Внутри i18n_patterns с префиксами /ru/, /en/)
 urlpatterns += i18n_patterns(
     path('admin/', admin.site.urls),
     path('shop/', include('shopapp.urls')),
     path('auth/', include('myauth.urls')),
-    path('blog/', include('blogapp.urls')), # Добавляем маршруты блога сюда
+    path('blog/', include('blogapp.urls')),
 
-# ПЕРЕНЕСИТЕ СЮДА эти две строки:
+    # Модуль 18: Фид последних товаров
+    path("products/latest/feed/", LatestProductsFeed(), name="products_feed"),
+
+    # Модуль 15: Документация API Spectacular
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 )
-# Раздача картинок в режиме разработки
+
+# 3. МЕДИА-ФАЙЛЫ (Раздача картинок в режиме разработки — модули 12 и 13)
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
+# 4. ДЕБАГ-ПАНЕЛЬ (Подключение Django Debug Toolbar в самом конце — модуль 17)
+if settings.DEBUG:
+    import debug_toolbar
+
+    urlpatterns = [
+                      path('__debug__/', include(debug_toolbar.urls)),
+                  ] + urlpatterns
