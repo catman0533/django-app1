@@ -17,6 +17,7 @@ from .views import OrderDetailView, OrdersExportView
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import ProductViewSet, OrderViewSet # Импортируем созданные ViewSet
+from .views import UserOrdersListView, UserOrdersExportView # модуль 19
 
 # Создаем роутер и регистрируем в нем наши ViewSet
 router = DefaultRouter()
@@ -45,5 +46,8 @@ urlpatterns = [
     path("orders/export/", OrdersExportView.as_view(), name="orders-export"),
     # модуль 14
     path('api/', include(router.urls)),
+    # модуль 19
+    path("users/<int:user_id>/orders/", UserOrdersListView.as_view(), name="user_orders"),
+    path("users/<int:user_id>/orders/export/", UserOrdersExportView.as_view(), name="user_orders_export"),
 
 ]

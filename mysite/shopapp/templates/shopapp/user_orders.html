@@ -1,0 +1,40 @@
+{% extends 'shopapp/base.html' %}
+
+{% load cache %}
+
+{% block title %} Заказы пользователя {{ owner.username }} {% endblock %}
+
+{% block body %}
+    <!-- Эта часть не кешируется: имя пользователя всегда актуально -->
+    <h1>
+        {% if orders %}
+            Пользователь {{ owner.username }} выполнил следующие заказы:
+        {% else %}
+            У пользователя {{ owner.username }} ещё нет заказов.
+        {% endif %}
+    </h1>
+
+    <!-- Кешируем только блок со списком заказов на 10 минут -->
+    <!-- Ключ уникален для каждого пользователя благодаря owner.pk -->
+    {% cache 600 user_orders_list owner.pk %}
+        {% if orders %}
+            <ul>
+
+
+                {% for order in orders %}
+                    <li>
+                        <strong>Заказ №{{ order.pk }}</strong>
+                        — Адрес: {{ order.delivery_address }}
+                        — Промокод: {{ order.promocode|default:"нет" }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endcache %}
+
+    <p>
+        <a href="{% url 'shopapp:user_orders_export' user_id=owner.pk %}">
+            Скачать данные в формате JSON
+        </a>
+    </p>
+{% endblock %}
