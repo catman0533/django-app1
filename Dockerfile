@@ -36,5 +36,10 @@ COPY . .
 
 # 5. Запускаем проект через gunicorn для работы на сервере
 RUN pip install gunicorn
-CMD ["gunicorn", "mysite.wsgi:application", "--bind", "0.0.0.0:8000", "--chdir", "mysite"]
-
+CMD ["gunicorn", "mysite.wsgi:application", \
+     "--chdir", "mysite", \
+     "--bind", "0.0.0.0:8000", \
+     "--workers", "3", \
+     "--worker-class", "gthread", \
+     "--threads", "4",\
+     "--timeout", "60"]
